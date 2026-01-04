@@ -1,0 +1,83 @@
+/* Terminal Specific Styles */
+.terminal-content {
+    line-height: 1.6;
+    color: #00ff00;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    /* 기본 터미널 텍스트는 산세리프 KR */
+    min-height: 300px;
+    max-height: calc(100vh - 250px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 30px;
+}
+
+/* 스크롤바 스타일 */
+.terminal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terminal-content::-webkit-scrollbar-track {
+    background: rgba(0, 255, 0, 0.1);
+    border-left: 1px solid #00ff00;
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border-radius: 0;
+}
+
+.terminal-content::-webkit-scrollbar-thumb:hover {
+    background: #00aa00;
+}
+
+/* Separator Lines */
+.terminal-content p:first-child {
+    margin-top: 0;
+}
+
+/* Code/System Messages */
+.terminal-content p[class*="system"] {
+    color: #00aaaa;
+}
+
+/* Error Messages */
+.terminal-content p[class*="error"] {
+    color: #ff0000;
+}
+
+/* Warning Messages */
+.terminal-content p[class*="warning"] {
+    color: #ffff00;
+}
+
+/* Success Messages */
+.terminal-content p[class*="success"] {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+/* Stat Changes Highlighting */
+.stat-changes-label {
+    color: #00aaaa;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-changes-list {
+    margin-bottom: 10px;
+}
+
+.stat-change-item {
+    color: #ffff00;
+    /* Yellow for attention */
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(255, 255, 0, 0.3);
+}
+
+.survival-points-highlight {
+    color: #ffffff;
+    background: rgba(0, 255, 0, 0.3);
+    padding: 2px 5px;
+    font-weight: bold;
+    border: 1px solid #00ff00;
+}

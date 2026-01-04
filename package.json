@@ -1,0 +1,28 @@
+{
+    "name": "homo-deus",
+    "version": "1.0.0",
+    "description": "호모 데우스 - AI 아포칼립스 교육 게임",
+    "type": "module",
+    "scripts": {
+        "dev": "granite dev",
+        "build": "granite build",
+        "preview": "vite preview",
+        "deploy": "ait deploy"
+    },
+    "keywords": [
+        "appsintoss",
+        "mini-app",
+        "education",
+        "game"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "@apps-in-toss/framework": "^1.5.2",
+        "@apps-in-toss/web-framework": "^1.5.2"
+    },
+    "devDependencies": {
+        "@apps-in-toss/cli": "^1.5.2",
+        "vite": "^5.0.0"
+    }
+}

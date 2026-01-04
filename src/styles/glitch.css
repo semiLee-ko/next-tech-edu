@@ -1,0 +1,276 @@
+/* 해킹/노이즈 효과 */
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+        filter: hue-rotate(0deg);
+    }
+
+    20% {
+        transform: translate(-2px, 2px);
+        filter: hue-rotate(90deg);
+    }
+
+    40% {
+        transform: translate(-2px, -2px);
+        filter: hue-rotate(180deg);
+    }
+
+    60% {
+        transform: translate(2px, 2px);
+        filter: hue-rotate(270deg);
+    }
+
+    80% {
+        transform: translate(2px, -2px);
+        filter: hue-rotate(360deg);
+    }
+
+    100% {
+        transform: translate(0);
+        filter: hue-rotate(0deg);
+    }
+}
+
+@keyframes scanline {
+    0% {
+        top: 0%;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+@keyframes textGlitch {
+    0% {
+        opacity: 1;
+        transform: translate(0);
+    }
+
+    10% {
+        opacity: 0.8;
+        transform: translate(-2px, 0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(2px, 0);
+    }
+
+    30% {
+        opacity: 0.9;
+        transform: translate(-1px, 0);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translate(1px, 0);
+    }
+
+    50% {
+        opacity: 0.95;
+        transform: translate(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(0);
+    }
+}
+
+/* 화면 노이즈 오버레이 */
+.screen-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    background:
+        repeating-linear-gradient(0deg,
+            rgba(0, 255, 0, 0.1) 0px,
+            transparent 1px,
+            transparent 2px,
+            rgba(0, 255, 0, 0.1) 3px),
+        repeating-linear-gradient(90deg,
+            rgba(255, 0, 0, 0.05) 0px,
+            transparent 1px,
+            transparent 2px,
+            rgba(0, 0, 255, 0.05) 3px);
+    animation: glitch 0.3s infinite;
+}
+
+.screen-noise.active {
+    opacity: 1;
+}
+
+/* 스캔라인 효과 */
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(to bottom,
+            transparent,
+            rgba(0, 255, 0, 0.3),
+            transparent);
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+    animation: scanline 2s linear infinite;
+}
+
+.scanline.active {
+    opacity: 1;
+}
+
+/* X 메시지 스타일 */
+.x-message {
+    background: rgba(255, 0, 0, 0.1);
+    border: 2px solid #ff0000;
+    border-left: 5px solid #ff0000;
+    padding: 15px;
+    margin: 20px 0;
+    color: #ff0000;
+    font-family: 'IBM Plex Mono', monospace;
+    position: relative;
+    overflow: hidden;
+}
+
+.x-message::before {
+    content: '⚠ UNAUTHORIZED ACCESS DETECTED ⚠';
+    display: block;
+    font-size: 0.7rem;
+    color: #ff0000;
+    margin-bottom: 10px;
+    animation: textGlitch 0.5s infinite;
+}
+
+.x-message .sender {
+    color: #ff0000;
+    font-weight: bold;
+    text-shadow: 0 0 5px #ff0000;
+}
+
+.x-message .content {
+    color: #ffaaaa;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+/* 해킹 버퍼링 효과 */
+.hacking-buffer {
+    display: inline-block;
+    color: #ff0000;
+    animation: blink 0.5s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* 타이핑 커서 */
+.typing-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: #ff0000;
+    margin-left: 2px;
+    animation: blink 0.7s step-end infinite;
+}
+
+/* 글리치 텍스트 */
+.glitch-text {
+    position: relative;
+    color: #ff0000;
+    animation: textGlitch 0.3s infinite;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #00ffff;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #ff00ff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(61px, 9999px, 90px, 0);
+    }
+
+    20% {
+        clip: rect(33px, 9999px, 61px, 0);
+    }
+
+    40% {
+        clip: rect(28px, 9999px, 2px, 0);
+    }
+
+    60% {
+        clip: rect(85px, 9999px, 140px, 0);
+    }
+
+    80% {
+        clip: rect(10px, 9999px, 45px, 0);
+    }
+
+    100% {
+        clip: rect(76px, 9999px, 98px, 0);
+    }
+}
+
+/* 해킹 진행 바 */
+.hacking-progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 0, 0, 0.2);
+    margin: 10px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hacking-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #ff0000, #ff6600, #ff0000);
+    width: 0%;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px #ff0000;
+}
+
+/* 화면 전체 글리치 효과 */
+.terminal.glitching {
+    animation: glitch 0.3s;
+}
+
+.terminal.glitching .terminal-content {
+    animation: textGlitch 0.3s;
+}

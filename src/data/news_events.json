@@ -1,0 +1,191 @@
+{
+    "events": [
+        {
+            "id": "ne_ch02_01",
+            "chapter": "ch02",
+            "type": "disaster",
+            "title": "오비탈 팩토리 화재 발생!",
+            "content": "우주 정거장 #7에서 화재 발생.\n관련 의약품 가격 30% 급등 예상",
+            "crowd_percentage_range": [
+                75,
+                90
+            ],
+            "timer_duration": 15,
+            "choices": [
+                {
+                    "id": "ne_ch02_01_a",
+                    "text": "A. 즉시 확보 (50P 소모)",
+                    "cost": 50,
+                    "stat_changes": [
+                        {
+                            "stat": "crisis_response",
+                            "value": 10
+                        },
+                        {
+                            "stat": "resource_management",
+                            "value": -5
+                        }
+                    ],
+                    "result_message": "의약품 확보 성공! 가격이 더 오르기 전에 샀습니다.",
+                    "asset_change": -15
+                },
+                {
+                    "id": "ne_ch02_01_b",
+                    "text": "B. 뉴스 더 읽어보기",
+                    "stat_changes": [
+                        {
+                            "stat": "information_processing",
+                            "value": 10
+                        }
+                    ],
+                    "result_message": "추가 정보: 화재는 소규모였으며 곧 진압됨. 가격은 5% 상승에 그쳤습니다.",
+                    "asset_change": 5
+                },
+                {
+                    "id": "ne_ch02_01_c",
+                    "text": "C. 가격 안정 대기",
+                    "stat_changes": [
+                        {
+                            "stat": "resource_management",
+                            "value": 5
+                        },
+                        {
+                            "stat": "crisis_response",
+                            "value": -5
+                        }
+                    ],
+                    "result_message": "가격이 안정되었지만 기회를 놓쳤습니다.",
+                    "asset_change": 0
+                },
+                {
+                    "id": "ne_ch02_01_d",
+                    "text": "D. X에게 조언 구하기",
+                    "stat_changes": [
+                        {
+                            "stat": "system_trust",
+                            "value": 5
+                        }
+                    ],
+                    "result_message": "X: '이건 마더가 만든 가짜 뉴스야. 무시해.'",
+                    "asset_change": -5
+                }
+            ],
+            "terms_to_unlock": [
+                "orbital_factory",
+                "sto",
+                "supply_chain"
+            ]
+        },
+        {
+            "id": "ne_ch03_01",
+            "chapter": "ch03",
+            "type": "tech",
+            "title": "마더社, 신기술 공개",
+            "content": "뉴로모픽 칩 양산 시작\n\"인간 뇌와 동일한 처리 속도 달성\"",
+            "crowd_percentage_range": [
+                80,
+                95
+            ],
+            "timer_duration": 20,
+            "choices": [
+                {
+                    "id": "ne_ch03_01_a",
+                    "text": "A. 관련 주식 매수",
+                    "cost": 100,
+                    "stat_changes": [
+                        {
+                            "stat": "pattern_recognition",
+                            "value": 10
+                        }
+                    ],
+                    "result_message": "마더社 주가 급등! 현명한 선택이었습니다.",
+                    "asset_change": 25
+                },
+                {
+                    "id": "ne_ch03_01_b",
+                    "text": "B. 기술 자료 수집",
+                    "stat_changes": [
+                        {
+                            "stat": "information_processing",
+                            "value": 15
+                        }
+                    ],
+                    "result_message": "뉴로모픽 칩에 대한 상세 정보를 획득했습니다.",
+                    "asset_change": 0
+                },
+                {
+                    "id": "ne_ch03_01_c",
+                    "text": "C. X에게 의견 묻기",
+                    "stat_changes": [
+                        {
+                            "stat": "empathy_level",
+                            "value": 5
+                        }
+                    ],
+                    "result_message": "X: '이 기술로 마더는 더 강력해질 거야. 조심해.'",
+                    "asset_change": 0
+                }
+            ],
+            "terms_to_unlock": [
+                "neuromorphic_chip",
+                "ai_computing",
+                "mother_corp"
+            ]
+        },
+        {
+            "id": "ne_ch03_02",
+            "chapter": "ch03",
+            "type": "market",
+            "title": "무중력 단백질 가격 폭락",
+            "content": "공급 과잉으로 가격 40% 하락\n\"투자자들 패닉 셀\"",
+            "crowd_percentage_range": [
+                70,
+                85
+            ],
+            "timer_duration": 12,
+            "choices": [
+                {
+                    "id": "ne_ch03_02_a",
+                    "text": "A. 저점 매수 (역발상)",
+                    "cost": 80,
+                    "stat_changes": [
+                        {
+                            "stat": "pattern_recognition",
+                            "value": 15
+                        }
+                    ],
+                    "result_message": "위험한 선택이었지만 반등에 성공했습니다!",
+                    "asset_change": 30
+                },
+                {
+                    "id": "ne_ch03_02_b",
+                    "text": "B. 보유 자산 매도",
+                    "stat_changes": [
+                        {
+                            "stat": "crisis_response",
+                            "value": 10
+                        }
+                    ],
+                    "result_message": "손실을 최소화했습니다.",
+                    "asset_change": -20
+                },
+                {
+                    "id": "ne_ch03_02_c",
+                    "text": "C. 관망",
+                    "stat_changes": [
+                        {
+                            "stat": "emotional_stability",
+                            "value": 5
+                        }
+                    ],
+                    "result_message": "침착하게 상황을 지켜봤습니다.",
+                    "asset_change": 0
+                }
+            ],
+            "terms_to_unlock": [
+                "zero_gravity_manufacturing",
+                "protein_synthesis"
+            ]
+        }
+    ]
+}

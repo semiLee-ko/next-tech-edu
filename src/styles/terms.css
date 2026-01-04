@@ -1,0 +1,140 @@
+/* 클릭 가능한 용어 스타일 */
+.term-highlight {
+    color: #ffff00;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.term-highlight:hover {
+    color: #ffaa00;
+    text-shadow: 0 0 5px #ffff00;
+    text-decoration-style: solid;
+}
+
+.term-highlight::before {
+    content: '';
+    font-size: 0.8em;
+    margin-right: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.term-highlight:hover::before {
+    opacity: 1;
+}
+
+/* 용어 팝업 */
+.term-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    border: 2px solid #00ff00;
+    padding: 20px;
+    max-width: 500px;
+    width: 90%;
+    z-index: 10000;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+    animation: popupFadeIn 0.3s ease-out;
+}
+
+@keyframes popupFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.term-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    animation: fadeIn 0.3s;
+}
+
+.term-popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #00ff00;
+}
+
+.term-popup-title {
+    color: #00ff00;
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.term-popup-close {
+    background: none;
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: all 0.2s;
+}
+
+.term-popup-close:hover {
+    background: #ff0000;
+    color: #000000;
+}
+
+.term-popup-content {
+    color: #ffffff;
+    font-family: 'IBM Plex Mono', monospace;
+    line-height: 1.6;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.term-popup-content h4 {
+    color: #00ff00;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.term-popup-content p {
+    margin: 5px 0;
+    color: #cccccc;
+}
+
+.term-popup-content ul {
+    margin: 5px 0 5px 20px;
+    color: #cccccc;
+}
+
+.term-popup-content li {
+    margin: 3px 0;
+}
+
+/* 스크롤바 */
+.term-popup-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.term-popup-content::-webkit-scrollbar-track {
+    background: rgba(0, 255, 0, 0.1);
+}
+
+.term-popup-content::-webkit-scrollbar-thumb {
+    background: #00ff00;
+}

@@ -1,0 +1,310 @@
+/* 능력치 표시 스타일 */
+.stats-display {
+    z-index: 100;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+}
+
+.stats-header {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #00ff00;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.stats-header span {
+    color: #00ff00;
+    font-size: 0.9rem;
+}
+
+.stats-toggle {
+    background: #00ff00;
+    color: #000;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stats-toggle svg {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.stats-toggle span {
+    display: inline-block;
+    color: #000;
+}
+
+.stats-toggle:hover {
+    background: #00aa00;
+    transform: scale(1.05);
+}
+
+.stats-panel {
+    position: fixed;
+    top: 40px;
+    /* 위쪽 배치 */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #00ff00;
+    padding: 15px;
+    max-width: 400px;
+    width: 90%;
+    max-height: calc(100vh - 280px);
+    /* 하단 UI 영역 제외 */
+    overflow-y: auto;
+    z-index: 1500;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.stats-category {
+    margin-bottom: 15px;
+}
+
+.stats-category h3 {
+    color: #00ff00;
+    font-size: 0.9rem;
+    margin: 0 0 10px 0;
+    border-bottom: 1px solid #00ff00;
+    padding-bottom: 5px;
+}
+
+.stat-bar {
+    display: grid;
+    grid-template-columns: 80px 1fr 40px;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    color: #00ff00;
+}
+
+.stat-bar .bar {
+    background: #003300;
+    border: 1px solid #00ff00;
+    height: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-bar .fill {
+    background: linear-gradient(90deg, #00ff00, #00aa00);
+    height: 100%;
+    transition: width 0.5s ease-out;
+}
+
+/* 용어 도감 버튼 */
+.encyclopedia-btn {
+    position: fixed;
+    bottom: 180px;
+    right: 20px;
+    background: #00ff00;
+    color: #000;
+    border: 2px solid #00ff00;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 0.9rem;
+    z-index: 150;
+    transition: all 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.encyclopedia-btn svg {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.encyclopedia-btn span {
+    display: inline-block;
+    color: #000;
+}
+
+.encyclopedia-btn:hover {
+    background: #000;
+    color: #00ff00;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+}
+
+/* 용어 수집 알림 */
+.term-notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #ffff00;
+    padding: 15px 20px;
+    z-index: 200;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    transform: translateX(400px);
+    transition: transform 0.3s ease-out;
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.5);
+}
+
+.term-notification.show {
+    transform: translateX(0);
+}
+
+.notification-content {
+    color: #ffff00;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.notification-content strong {
+    color: #fff;
+    font-size: 1.1rem;
+}
+
+/* 용어 도감 모달 */
+.encyclopedia-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 3000;
+    /* 메뉴(2000)보다 높게 */
+    display: flex;
+    align-items: flex-start;
+    /* 위쪽으로 배치 */
+    justify-content: center;
+    padding-top: 40px;
+    animation: fadeIn 0.3s;
+}
+
+.encyclopedia-content {
+    background: #000;
+    border: 3px solid #00ff00;
+    padding: 20px;
+    max-width: 600px;
+    max-height: calc(100vh - 280px);
+    /* 하단 버튼/나레이션 영역(약 212px) 제외 */
+    width: 90%;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+}
+
+.encyclopedia-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #00ff00;
+    padding-bottom: 10px;
+}
+
+.encyclopedia-header h2 {
+    color: #00ff00;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    background: #ff0000;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 0.9rem;
+}
+
+.close-btn:hover {
+    background: #aa0000;
+}
+
+.collection-stats {
+    color: #00ff00;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.progress-bar {
+    background: #003300;
+    border: 1px solid #00ff00;
+    height: 20px;
+    margin: 10px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #00ff00, #00aa00);
+    height: 100%;
+    transition: width 0.5s ease-out;
+}
+
+.term-list {
+    display: grid;
+    gap: 10px;
+}
+
+.term-item {
+    background: rgba(0, 255, 0, 0.05);
+    border: 1px solid #00ff00;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.term-item:hover {
+    background: rgba(0, 255, 0, 0.1);
+    border-color: #00ff00;
+    transform: translateX(5px);
+}
+
+.term-item.locked {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.term-item h3 {
+    color: #00ff00;
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+}
+
+.term-item p {
+    color: #00aa00;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .stats-display {
+        top: 5px;
+        right: 5px;
+    }
+
+    .stats-panel {
+        max-width: 250px;
+    }
+
+    .encyclopedia-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+
+    .encyclopedia-content {
+        width: 95%;
+        padding: 15px;
+    }
+}

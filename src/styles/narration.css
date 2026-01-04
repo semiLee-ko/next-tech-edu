@@ -1,0 +1,219 @@
+/* 나레이션 패널 스타일 */
+.narration-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    border-top: 3px solid #00ff00;
+    padding: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 -5px 30px rgba(0, 255, 0, 0.3);
+    font-family: 'Pretendard Variable', sans-serif;
+    height: 150px;
+    /* 고정 높이 */
+    transition: opacity 1s ease, transform 1s ease, visibility 1s;
+}
+
+.narration-panel.hidden-ui {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+.narration-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.narration-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #00ff00;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+}
+
+.narration-label {
+    color: #00ff00;
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+/* 로딩 스피너 컨테이너 */
+.loading-spinner-container {
+    width: 12px;
+    height: 12px;
+}
+
+/* 원형 그라데이션 스피너 */
+.circular-spinner {
+    width: 12px;
+    height: 12px;
+    border: 2px solid transparent;
+    border-top-color: #00ff00;
+    border-right-color: #00aa00;
+    border-radius: 50%;
+    animation: spin-circular 0.8s linear infinite;
+}
+
+@keyframes spin-circular {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.narration-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    position: relative;
+}
+
+.narration-text {
+    color: #ffffff;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.3);
+    word-break: keep-all;
+}
+
+.narration-cursor {
+    display: inline;
+    color: #00ff00;
+    font-size: 1rem;
+    margin-left: 2px;
+    animation: blink 0.7s step-end infinite;
+}
+
+.narration-hint {
+    text-align: right;
+    color: #00aa00;
+    font-size: 0.7rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-style: italic;
+}
+
+/* SVG 아이콘 스타일 */
+.svg-icon {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 4px;
+}
+
+.svg-icon svg {
+    display: block;
+}
+
+/* 버튼에 SVG 아이콘 적용 */
+.stats-toggle,
+.encyclopedia-btn,
+.close-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 나레이션 패널이 있을 때 터미널 높이 조정 */
+body:has(.narration-panel) .terminal {
+    margin-bottom: 140px;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .narration-panel {
+        padding: 15px;
+        min-height: 100px;
+    }
+
+    .narration-text {
+        font-size: 0.9rem;
+    }
+
+    .narration-label {
+        font-size: 0.65rem;
+    }
+}
+
+/* 미래지향적 효과 */
+.narration-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            #00ff00 20%,
+            #00ff00 80%,
+            transparent 100%);
+    animation: scanline-top 3s linear infinite;
+}
+
+@keyframes scanline-top {
+    0% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.3;
+    }
+}
+
+/* 홀로그램 효과 */
+.narration-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 255, 0, 0.03) 0px,
+            transparent 1px,
+            transparent 2px,
+            rgba(0, 255, 0, 0.03) 3px);
+    pointer-events: none;
+}

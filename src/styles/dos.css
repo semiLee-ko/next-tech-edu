@@ -1,0 +1,194 @@
+/* DOS Terminal Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+    background: #000;
+    color: #00ff00;
+    overflow: hidden;
+    word-break: keep-all;
+    /* 한글 가독성 향상 */
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/* CRT Effect */
+.terminal {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+.terminal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Terminal Header */
+.terminal-header {
+    background: #003300;
+    border-bottom: 2px solid #00ff00;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.terminal-title {
+    font-weight: bold;
+}
+
+.terminal-status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: #00ff00;
+    border-radius: 50%;
+    margin-right: 12px;
+    box-shadow: 0 0 8px #00ff00;
+    vertical-align: middle;
+}
+
+.status-online {
+    animation: blink 1s step-end infinite;
+}
+
+.status-hacked {
+    background-color: #ff0000;
+    box-shadow: 0 0 10px #ff0000;
+    animation: glitch-dot 0.2s infinite;
+}
+
+@keyframes glitch-dot {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateX(0);
+    }
+
+    20% {
+        opacity: 0.8;
+        transform: scale(1.1) translateX(-1px);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(0.9) translateX(1px);
+    }
+
+    60% {
+        opacity: 0.7;
+        transform: scale(1.2) translateX(-2px);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(1) translateX(1px);
+    }
+
+    100% {
+        opacity: 0.9;
+        transform: scale(1.1) translateX(0);
+    }
+}
+
+/* Terminal Content */
+.terminal-content {
+    padding: 20px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+    font-family: 'IBM Plex Mono', 'VT323', monospace;
+    /* 터미널은 모노 폰트 유지 */
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.terminal-content p {
+    margin: 5px 0;
+}
+
+/* Scrollbar */
+.terminal-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.terminal-content::-webkit-scrollbar-track {
+    background: #001100;
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+    background: #00ff00;
+}
+
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Boot Sequence */
+.boot-sequence p {
+    margin: 10px 0;
+    color: #00aa00;
+}
+
+.boot-complete {
+    color: #00ff00 !important;
+    font-weight: bold;
+    margin-top: 20px !important;
+}
+
+/* Choices */
+.choices-container {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.choice-btn {
+    background: transparent;
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    padding: 15px 20px;
+    font-family: 'Pretendard', sans-serif;
+    /* 선택지는 가독성 중심 */
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+}
+
+.choice-btn:hover {
+    background: #00ff00;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+.choice-btn:active {
+    transform: scale(0.98);
+    border-color: #ffff00;
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+}

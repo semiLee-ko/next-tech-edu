@@ -1,0 +1,75 @@
+/* Chapter Splash Screen */
+.chapter-splash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1s ease-in-out;
+}
+
+.chapter-splash-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.chapter-splash-content {
+    text-align: center;
+    color: #00ff00;
+    font-family: 'Pretendard Variable', sans-serif;
+    text-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+}
+
+.chapter-splash-phase {
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 1.1rem;
+    color: #00aa00;
+    margin-bottom: 5px;
+    letter-spacing: 4px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+.chapter-splash-overlay.show .chapter-splash-phase {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chapter-splash-number {
+    font-family: 'IBM Plex Sans KR', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    letter-spacing: 6px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out 0.2s;
+}
+
+.chapter-splash-title {
+    font-size: 3rem;
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out 0.5s;
+}
+
+.chapter-splash-overlay.show .chapter-splash-number,
+.chapter-splash-overlay.show .chapter-splash-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .chapter-splash-title {
+        font-size: 2rem;
+    }
+}

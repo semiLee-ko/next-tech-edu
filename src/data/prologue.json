@@ -1,0 +1,33 @@
+{
+    "prologue": {
+        "id": "prologue",
+        "title": "프롤로그",
+        "narrations": [
+            {
+                "id": "p1",
+                "text": "...의식이 돌아온다.",
+                "type": "thought"
+            },
+            {
+                "id": "p2",
+                "text": "차가운 금속 침대. 희미한 조명. 어디선가 들려오는 기계음.",
+                "type": "description"
+            },
+            {
+                "id": "p3",
+                "text": "기억이 없다. 여기가 어디지? 나는 누구지?",
+                "type": "thought"
+            },
+            {
+                "id": "p4",
+                "text": "벽면에 붙은 낡은 모니터가 깜빡인다.",
+                "type": "description"
+            },
+            {
+                "id": "p5",
+                "text": "손을 뻗어 모니터를 건드려본다...",
+                "type": "action"
+            }
+        ]
+    }
+}

@@ -1,0 +1,218 @@
+{
+    "phase": "awakening",
+    "phase_number": 1,
+    "phase_title": "각성 (Awakening)",
+    "chapters": [
+        {
+            "id": "ch01",
+            "number": 1,
+            "title": "눈을 뜨다",
+            "subtitle": "Tutorial",
+            "keywords": [
+                "CBDC",
+                "디지털 지갑"
+            ],
+            "content": {
+                "intro": "[시스템]: \"생존자 #456, 환영합니다.\"<br/>[시스템]: \"이 곳의 자원 순환은 중앙 클라우드에서 배포되는 생존포인트(CBDC)를 사용하여 이루어집니다.\"<br/>[시스템]: \"이 생존포인트를 잘 운용해서 생존을 유지하세요.\"<br/><br/>[시스템]: \"생존포인트는 디지털 지갑에 자동으로 지급됩니다.\"",
+                "after_intro_narrations": [
+                    "눈을 뜨자마자 차가운 기계음이 나를 반긴다.",
+                    "중앙 클라우드... CBDC... 익숙하지 않은 단어들이다.",
+                    "지상은 정말로 멸망한 것일까? 이 벙커가 나의 전부가 된 걸까?"
+                ],
+                "pre_choice_narrations": [
+                    "일단 살아남으려면 시스템의 규칙을 파악해야 한다."
+                ],
+                "after_result_narrations": [
+                    "디지털 지갑이 활성화되었다.",
+                    "100포인트... 이것이 이 세상에서 나의 가치를 증명하는 유일한 숫자가 될 것이다."
+                ]
+            },
+            "choices": [
+                {
+                    "id": "ch01_choice_1",
+                    "text": "1. [시스템 지시 따르기]",
+                    "stat_changes": [
+                        {
+                            "stat": "system_trust",
+                            "value": 10
+                        },
+                        {
+                            "stat": "resources",
+                            "value": 100
+                        }
+                    ],
+                    "result": "시스템의 지시를 따라 디지털 지갑을 생성했습니다.<br/><br/>시스템의 말 대로 생존포인트(CBDC)가 지급되었습니다."
+                },
+                {
+                    "id": "ch01_choice_2",
+                    "text": "2. [주변 탐색하기]",
+                    "stat_changes": [
+                        {
+                            "stat": "curiosity_drive",
+                            "value": 10
+                        },
+                        {
+                            "stat": "resources",
+                            "value": 100
+                        }
+                    ],
+                    "result": "벙커를 둘러보니 다른 방들도 있습니다.<br/>하지만 모두 잠겨있습니다.<br/><br/>시스템의 말 대로 생존포인트(CBDC)가 지급되었습니다."
+                },
+                {
+                    "id": "ch01_choice_3",
+                    "text": "3. [다시 자려고 하기]",
+                    "stat_changes": [
+                        {
+                            "stat": "adaptation_speed",
+                            "value": -5
+                        },
+                        {
+                            "stat": "resources",
+                            "value": 100
+                        }
+                    ],
+                    "result": "시스템이 알람을 울립니다.<br/>\"생존자는 활동을 시작해야 합니다.\"<br/><br/>시스템의 말 대로 생존포인트(CBDC)가 지급되었습니다."
+                }
+            ]
+        },
+        {
+            "id": "ch02",
+            "number": 2,
+            "title": "이상한 배급품",
+            "subtitle": "Mystery Begins",
+            "keywords": [
+                "오비탈 팩토리"
+            ],
+            "has_x_message": true,
+            "content": {
+                "intro": "[시스템]: 드론이 보급품을 배달했습니다.<br/>벙커의 보급품 도어를 열어 확인하세요.<br/><br/>생산지: \"오비탈 팩토리\"",
+                "x_message": "이상하지 않아? 지상이 멸망했는데 우주에서 식량이?",
+                "after_x": "",
+                "after_intro_narrations": [
+                    "오비탈 팩토리... 하늘 위에서 식량이 내려온다는 사실이 믿기지 않는다.",
+                    "X의 의심이 내 머릿속을 복잡하게 만든다.",
+                    "시스템은 정말로 우리를 보살피고 있는 걸까, 아니면 사육하고 있는 걸까?"
+                ],
+                "pre_choice_narrations": [
+                    "배가 고프지만, 이 상자 안에 무엇이 들어있을지 두렵다."
+                ],
+                "after_result_narrations": [
+                    "결국 주사위는 던져졌다.",
+                    "나의 선택이 시스템 혹은 X와의 관계를 결정짓게 될 것이다."
+                ]
+            },
+            "choices": [
+                {
+                    "id": "ch02_choice_1",
+                    "text": "1. [무시하고 먹기]",
+                    "stat_changes": [
+                        {
+                            "stat": "system_trust",
+                            "value": 5
+                        },
+                        {
+                            "stat": "curiosity_drive",
+                            "value": -5
+                        }
+                    ],
+                    "result": "배가 고파서 그냥 먹었습니다.<br/>맛은... 이상하게 완벽합니다."
+                },
+                {
+                    "id": "ch02_choice_2",
+                    "text": "2. [X에게 답장하기]",
+                    "stat_changes": [
+                        {
+                            "stat": "information_processing",
+                            "value": 10
+                        }
+                    ],
+                    "result": "X: \"좋아, 네가 의심할 줄 알았어. 계속 연락하자.\"<br/>새로운 조력자를 얻었습니다.",
+                    "has_x_response": true
+                },
+                {
+                    "id": "ch02_choice_3",
+                    "text": "3. [상자 더 조사하기]",
+                    "stat_changes": [
+                        {
+                            "stat": "pattern_recognition",
+                            "value": 10
+                        }
+                    ],
+                    "result": "상자 안쪽에 작은 센서가 부착되어 있습니다.<br/>온도, 습도, 위치를 계속 추적하고 있었습니다."
+                }
+            ]
+        },
+        {
+            "id": "ch03",
+            "number": 3,
+            "title": "거래소 개장",
+            "subtitle": "Market Introduction",
+            "keywords": [
+                "STO",
+                "디지털 자산",
+                "토큰화"
+            ],
+            "has_x_message": true,
+            "content": {
+                "intro": "시스템 알림: \"생존 포인트 획득 방법: 거래소 참여\"<br/><br/>거래소에 이상한 상품들이 나열되어 있다:<br/>• [인공 폐 배양권]<br/>• [티타늄 합금 STO]<br/>• [무중력 단백질]",
+                "x_message": "이건 단순한 게임이 아니야. 진짜 뭔가를 만들고 있어.",
+                "after_x": "<br/><br/>⚠️ 면책: 본 게임의 자산은 가상이며 실제 금융상품이 아닙니다",
+                "after_intro_narrations": [
+                    "거래소에 올라온 상품들의 이름이 기괴하다.",
+                    "장기 배양권부터 토큰화된 금속재료까지... 이곳은 거대한 공장 같군.",
+                    "X의 경고가 귓가에 맴돈다. 이 '게임'의 진짜 목적은 무엇일까?"
+                ],
+                "pre_choice_narrations": [
+                    "신중해야 한다. 나의 자산은 한정되어 있으니까."
+                ],
+                "after_result_narrations": [
+                    "거래 처리가 완료되었다.",
+                    "숫자로만 존재하는 이 자산들이 정말 나의 미래를 보장해줄 수 있을까?"
+                ]
+            },
+            "choices": [
+                {
+                    "id": "ch03_choice_1",
+                    "text": "1. [보수적 투자]",
+                    "stat_changes": [
+                        {
+                            "stat": "resource_management",
+                            "value": 10
+                        },
+                        {
+                            "stat": "resources",
+                            "value": 20
+                        }
+                    ],
+                    "result": "안정적인 자산에 소량 투자했습니다.<br/>작은 수익이 발생했습니다."
+                },
+                {
+                    "id": "ch03_choice_2",
+                    "text": "2. [공격적 투자]",
+                    "stat_changes": [
+                        {
+                            "stat": "crisis_response",
+                            "value": 10
+                        },
+                        {
+                            "stat": "resources",
+                            "value": 50
+                        }
+                    ],
+                    "result": "고위험 자산에 대량 투자했습니다.<br/>큰 변동성이 예상됩니다."
+                },
+                {
+                    "id": "ch03_choice_3",
+                    "text": "3. [관망하기]",
+                    "stat_changes": [
+                        {
+                            "stat": "information_processing",
+                            "value": 5
+                        }
+                    ],
+                    "result": "시장을 관찰하며 패턴을 분석했습니다.<br/>더 많은 정보를 얻었습니다."
+                }
+            ]
+        }
+    ]
+}
